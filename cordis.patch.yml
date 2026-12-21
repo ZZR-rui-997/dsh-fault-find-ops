@@ -1,0 +1,3 @@
+- insert:
+    - id: fault-find-ops
+      name: dsh-fault-find-ops

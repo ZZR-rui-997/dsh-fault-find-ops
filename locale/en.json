@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "fault-find-ops",
+    "description": "Monthly fault-finding: attack one of your own tools with bad inputs to catch compiles-fine-logic-wrong defects that passive discovery misses."
+  }
+}
