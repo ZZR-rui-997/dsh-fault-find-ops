@@ -1,6 +1,6 @@
 {
   "name": "dsh-fault-find-ops",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Monthly fault-finding: attack one of your own tools with bad inputs to catch compiles-fine-logic-wrong defects that passive discovery misses.",
   "type": "module",
   "license": "MIT",
@@ -42,7 +42,10 @@
     "README.md",
     "README.zh.md",
     "THIRD_PARTY.md",
-    "LICENSE"
+    "LICENSE",
+    "!**/*.pyc",
+    "!**/__pycache__",
+    "!skills/**/assets/case-gallery/**"
   ],
   "engines": {
     "dsh": ">=0.2.2-rc.1 <0.5.0",

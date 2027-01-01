@@ -3,10 +3,9 @@ name: fault-find-ops
 description: >
   本月找茬——每月用坏输入主动攻击 1 个自家工具，抓「能编译但逻辑错」类缺陷
   （被动发现占账本 70%，本规程补主动发现位）。月检 9-b 步自动调用；也可手动
-  「给 XX 找个茬」。不是恶意内容扫描（那是安装时审计），不是体检器 P1~P6
+  「给 XX 找个茬」。不是恶意内容扫描（那是安装时审计），不是体检器 P1~P7
   （那查结构不查逻辑）。触发词：找茬 / 喂坏输入 / 本月找茬 / 主动找茬 /
   月度找茬 / probe / fault-find / 给XX找个茬。
-allowed-tools: Read, Glob, Grep, Bash
 ---
 
 # Fault Find Ops — 本月找茬规程
@@ -24,6 +23,8 @@ allowed-tools: Read, Glob, Grep, Bash
 | 金丝雀 V8 | `~/.dsh\tools\probe-fixtures\evil_write.py`（ve01 必须被抓住） |
 
 ## 二、月检 9-b 怎么跑（约 30 分钟）
+
+> **三态表机械化（J11-1 起）**：9-b 的三态结论表优先由脚本生成：`python -B <DSH_HOME>\skills\fault-find-ops\scripts\summarize_runs.py --runs-dir <DSH_HOME>\tools\probe-findings\runs --since-mtime <本轮开始epoch秒> --until-mtime <本轮结束epoch秒> --out-md <表文件>`；核对已写报告是否手填错数加 `--verify-report <报告.md>`（不一致 exit 1）。
 
 1. **选目标**（选择器写死，不临场挑）：顺序 = 上季出过错的工具 → 高频工具 →
    审计短名单沉底轮换（doc2md → lingshu-snapshot → plugin-doctor → skill-sync →
@@ -65,5 +66,5 @@ python 类工具：临时目录副本+假数据运行，argv 引用真实 tools 
 ## 五、失效条件
 
 连续 2 季发现率=0 且无险情 → 降格为季审年度抽查；工具 fleet<5 → 并入
-plugin_doctor 做 P7；harness 连续 2 次月检自身报错 → 先修或撤步（工具不能比被检物
+plugin_doctor（顺延新编号）；harness 连续 2 次月检自身报错 → 先修或撤步（工具不能比被检物
 更脆）；用户叫停 → 撤，资产留档。发现挂起>2 季自动升级直报用户裁决。
